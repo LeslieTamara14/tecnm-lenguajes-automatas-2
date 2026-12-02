@@ -1,6 +1,6 @@
 # Avances del proyecto
 
-**Equipo:** Alvarado Martinez Juan Pablo, Hernandez Naranjo Ricardo, Canun Lanes Leslie Tamara, Martinez Reyes Diego.
+**Equipo:** Alvarado Martinez Juan Pablo, Hernandez Naranjo Ricardo, Canun Llanes Leslie Tamara, Martinez Reyes Diego.
 **Repositorio:** https://github.com/Juanp-Alvarado/tecnm-lenguajes-automatas-2.git  
 **Tag actual:** v0.1-hito1
 
