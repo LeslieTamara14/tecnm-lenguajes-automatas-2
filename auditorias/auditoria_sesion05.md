@@ -2,8 +2,8 @@
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Recorridos del AST y Notación Polaca  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Nombre Completo]  
-**Matrícula:** [No. de Control]  
+**Estudiante:** Canul Llanes Leslie Tamara
+**Matrícula:** 24531370
 **Track:** [ C | Rust ]  
 
 ---
@@ -51,4 +51,4 @@
 > 
 
 ---
-**Firma digital:** [Usuario de GitHub]
+**Firma digital:** LeslieTamara14
