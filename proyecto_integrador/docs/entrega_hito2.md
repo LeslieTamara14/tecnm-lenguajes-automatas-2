@@ -3,7 +3,7 @@
 **Equipo:**
 - Juan Pablo Alvarado Martinez
 - Diego Reyes Martinez
-- Lesli Tamara Canul Llanes
+- Leslie Tamara Canul Llanes
 - Pablo Uriel Desiderio Lopez
 - Ricardo Hernandez Naranjo
 
@@ -78,7 +78,7 @@ tests/propias/07_sin_init: declaración sin inicializador.
 | Integrante | Archivos / etapas | Commits principales |
 | :--- | :--- | :--- |
 | Juan Pablo Alvarado Martinez (`Juanp-Alvarado`) | Lexer (`lexer.c`) y `compilador.c` para `--tokens`; integración de PRs; `avances.md` | `6b1e2c6`, `9cc52be`, `b147b0f`, `046e1eb`, `21209cc`, `324c0df` |
-| Lesli Tamara Canul Llanes (`LeslieTamara14`) | Parser y AST: `parser.c/.h`, `ast.c/.h`; ajustes al lexer; cuaderno de pruebas del parser | `61cf2ea`, `da8846d`, `28a838e`, `5f6439b`, `a278ed0`, `28fdc09` |
+| Leslie Tamara Canul Llanes (`LeslieTamara14`) | Parser y AST: `parser.c/.h`, `ast.c/.h`; ajustes al lexer; cuaderno de pruebas del parser | `61cf2ea`, `da8846d`, `28a838e`, `5f6439b`, `a278ed0`, `28fdc09` |
 | Pablo Uriel Desiderio Lopez (`pablouriellopez68-sketch`) | Modo `--check`; runner y 7 pruebas propias | `da1c23e`, `fca69e6` |
 | Diego Reyes Martinez (`ReyesDiego963`) | `--tokens` con el formato de la especificación, `--check` y análisis semántico (E01) | `ab91cfa` |
 | Ricardo Hernandez Naranjo (`henari2806-ai`) | Auditorias y Avances | `a31c74a` (plantilla de entrega) |
