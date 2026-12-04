@@ -38,7 +38,6 @@ OUTPUT: Código en C modular, sin main().
 ---
 
 ## 3. Código Devuelto por el Modelo
-```c
 // Código devuelto por el LLM
 /* ia_sesion31_c.c - Fase 2: El Cientifico */
 #include "api_sesion31.h"
