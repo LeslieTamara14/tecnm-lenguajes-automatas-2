@@ -127,4 +127,4 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion27.md
 > La solución (Auditoría): Al revisar el código, noté que el archivo estaba incompleto y procedí a limpiar los comentarios y a asegurar que la lógica de emitir_while y emitir_for respetara el contrato. La IA resolvió la lógica matemática de las etiquetas perfectamente, pero es propensa a errores sintácticos por el cómo formatea el texto. La auditoría humana fue clave para corregir el archivo y garantizar que el harness se ejecutara sin errores.
 
 ---
-**Firma digital:** [Usuario de GitHub]
+**Firma digital:** LeslieTamara14
