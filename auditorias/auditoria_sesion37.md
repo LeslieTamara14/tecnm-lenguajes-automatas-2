@@ -81,6 +81,23 @@ int emitir_funcion(const char *nombre, int retorno, char *salida, int cap) {
 * [✓] No existen accesos fuera de límites ni *Memory Leaks*.
 * [✓] La complejidad teórica coincide con la implementada.
 
+```text
+!gcc -std=c11 -Wall -Wextra -Werror harness_sesion37_c.c artesano_sesion37_c.c -o test_artesano && ./test_artesano
+
+=== AUDITORIA SESION 37 - Conexion de Frontend, TAC y Backend ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] emitir_funcion("main", 7)          esperado: 0            obtenido: 0            OK
+[ 2] salida .globl main                 esperado: 1            obtenido: 1            OK
+[ 3] salida pushq %rbp                  esperado: 1            obtenido: 1            OK
+[ 4] salida movq $7, %rax               esperado: 1            obtenido: 1            OK
+[ 5] emitir_funcion(NULL)               esperado: -1           obtenido: -1           OK
+[ 6] buffer de 16 bytes                 esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion37.md
+```
+
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > El problema: La IA logró resolver el problema con una sola llamada a snprintf, lo cual es muy elegante. Sin embargo, omitió una validación de seguridad en el caso de que cap sea un número negativo. Si se pasa un cap negativo, la IA retorna -1 correctamente gracias a su validación inicial (cap <= 0), pero en la llamada a snprintf, el parámetro de tamaño se convierte en size_t (un entero sin signo). Si no se valida antes, un cap negativo podría interpretarse como un número gigantesco y causar un desbordamiento de memoria (Buffer Overflow).
