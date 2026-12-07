@@ -2,8 +2,8 @@
 **Materia:** Lenguajes y Autómatas II (SCD-1016)  
 **Tema:** Enlace y Creación de Binarios ELF  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Nombre Completo]  
-**Matrícula:** [No. de Control]  
+**Estudiante:** Leslie Tamara Canul Llanes
+**Matrícula:** 24531370
 **Track:** [ C | Rust ]  
 
 ---
