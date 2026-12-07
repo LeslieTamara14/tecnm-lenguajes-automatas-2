@@ -110,7 +110,7 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion39.md
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > El problema: La IA calculó correctamente los bloques de arena usando long para evitar desbordamientos, lo cual es una buena práctica. Sin embargo, tanto la IA como mi Artesano omitimos manejar el caso en el que el tamaño del bloque es 0. Aunque validamos bloque <= 0 retornando 0, en un compilador real, un bloque de tamaño 0 es un error de configuración fatal.
 
-La solución (Auditoría): En mi versión validé los tres parámetros al inicio (objetos <= 0 || tamano <= 0 || bloque <= 0). Esto asegura que el programa no intente hacer una división por cero (que causaría un crash). La IA también lo validó, por lo que en este aspecto ambos somos robustos. La diferencia es que la IA usó strncpy para copiar la bitácora, mientras que yo usé snprintf, pero ambas técnicas son seguras.
+> La solución (Auditoría): En mi versión validé los tres parámetros al inicio (objetos <= 0 || tamano <= 0 || bloque <= 0). Esto asegura que el programa no intente hacer una división por cero (que causaría un crash). La IA también lo validó, por lo que en este aspecto ambos somos robustos. La diferencia es que la IA usó strncpy para copiar la bitácora, mientras que yo usé snprintf, pero ambas técnicas son seguras.
 
 ---
 **Firma digital:** LeslieTamara14
