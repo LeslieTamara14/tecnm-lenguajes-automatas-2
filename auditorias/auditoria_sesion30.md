@@ -44,90 +44,86 @@ OUTPUT: Código en C modular, sin main().
 ```c
 // Código devuelto por el LLM
 %%writefile ia_sesion30_c.c
-/* ia_sesion30_c.c - Fase 2: El Cientifico */
 #include "api_sesion30.h"
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+#include <stdarg.h>
 
 typedef struct {
-    char lineas[64][64];
-    int n;
-    int temp;
-    int etiq;
-} Contexto;
+    char pool[128][16];
+    int usados;
+} Pool;
 
-static void emitir(Contexto *c, const char *fmt, ...) {
-    if (c->n < 64) {
-        va_list args;
-        va_start(args, fmt);
-        vsnprintf(c->lineas[c->n], 64, fmt, args);
-        va_end(args);
-        c->n++;
-    }
+static const char *nuevo_str(Pool *p, const char *formato, ...) {
+    if (p->usados >= 128) return "ERR";
+    char *buf = p->pool[p->usados++];
+    va_list args;
+    va_start(args, formato);
+    vsnprintf(buf, 16, formato, args);
+    va_end(args);
+    return buf;
 }
 
-static void generar_nodo(ASTNode *n, Contexto *c) {
-    if (n == NULL) return;
-
-    switch (n->tipo) {
-        case NODO_NUM:
-            // No se emite código para una constante, se resuelve cuando se usa
-            break;
-        case NODO_VAR:
-            break;
-        case NODO_BINOP: {
-            generar_nodo(n->izq, c);
-            generar_nodo(n->der, c);
-            int t = c->temp++;
-            // Asume que los hijos ya dejaron su resultado en variables o temporales
-            // (En un compilador real, generar_nodo devolvería el string del temporal).
-            emitir(c, "_t%d = %s %c %s", t, n->izq->nombre, n->op, n->der->nombre);
-            break;
-        }
-        case NODO_ASIGN:
-            generar_nodo(n->der, c);
-            emitir(c, "%s = %s", n->izq->nombre, n->der->nombre);
-            break;
-        case NODO_IF: {
-            int l1 = c->etiq++;
-            int l2 = c->etiq++;
-            generar_nodo(n->cond, c);
-            emitir(c, "IFFALSE %s GOTO L%d", n->cond->nombre, l1);
-            generar_nodo(n->cuerpo, c);
-            emitir(c, "GOTO L%d", l2);
-            emitir(c, "L%d:", l1);
-            if (n->sino) generar_nodo(n->sino, c);
-            emitir(c, "L%d:", l2);
-            break;
-        }
-        case NODO_WHILE: {
-            int l1 = c->etiq++;
-            int l2 = c->etiq++;
-            emitir(c, "L%d:", l1);
-            generar_nodo(n->cond, c);
-            emitir(c, "IFFALSE %s GOTO L%d", n->cond->nombre, l2);
-            generar_nodo(n->cuerpo, c);
-            emitir(c, "GOTO L%d", l1);
-            emitir(c, "L%d:", l2);
-            break;
-        }
-        default:
-            break;
+static int es_const(const Nodo *n, int *val) {
+    if (!n) return 0;
+    if (n->tipo == 'N') { 
+        *val = atoi(n->valor); 
+        return 1; 
     }
+    if (n->tipo == 'B') {
+        int a, b;
+        if (es_const(n->izq, &a) && es_const(n->der, &b)) {
+            if (n->op == '+') *val = a + b;
+            else if (n->op == '-') *val = a - b;
+            else if (n->op == '*') *val = a * b;
+            else return 0; /* Evita división por cero */
+            return 1;
+        }
+    }
+    return 0;
 }
 
-int generar_tac(ASTNode *raiz, char lineas[][64], int max) {
-    if (!raiz) return 0;
-    Contexto c;
-    c.n = 0; c.temp = 0; c.etiq = 0;
+static const char *gen(const Nodo *n, char lineas[][64], int *nl, int max, int *t, Pool *p) {
+    if (!n) return "";
     
-    generar_nodo(raiz, &c);
-    
-    int copiar = (c.n < max) ? c.n : max;
-    for (int i = 0; i < copiar; i++) {
-        strcpy(lineas[i], c.lineas[i]);
+    int v;
+    if (es_const(n, &v)) {
+        return nuevo_str(p, "%d", v);
     }
-    return copiar;
+    if (n->tipo == 'V') {
+        return n->valor;
+    }
+
+    const char *izq = gen(n->izq, lineas, nl, max, t, p);
+    const char *der = gen(n->der, lineas, nl, max, t, p);
+
+    /* Identidades algebraicas */
+    if (n->op == '+' && strcmp(der, "0") == 0) return izq;
+    if (n->op == '*' && strcmp(der, "1") == 0) return izq;
+    if (n->op == '*' && strcmp(der, "0") == 0) return "0";
+
+    /* El truco de la IA: asigna el temporal en un buffer nuevo */
+    const char *res = nuevo_str(p, "_t%d", (*t)++);
+    
+    if (*nl < max) {
+        snprintf(lineas[*nl], 64, "%s = %s %c %s", res, izq, n->op, der);
+        (*nl)++;
+    }
+    return res;
+}
+
+int generar_tac_opt(const Nodo *raiz, char lineas[][64], int max, char *resultado, int cap) {
+    if (!raiz || !lineas || !resultado || cap <= 0) return 0;
+    
+    int n = 0, t = 0;
+    Pool p;
+    p.usados = 0;
+    
+    const char *r = gen(raiz, lineas, &n, max, &t, &p);
+    snprintf(resultado, cap, "%s", r);
+    
+    return n;
 }
 ```
 
@@ -141,23 +137,21 @@ int generar_tac(ASTNode *raiz, char lineas[][64], int max) {
 * ☑ La complejidad teórica coincide con la implementada.
 
 ```text
-!gcc -std=c11 -Wall -Wextra -Werror harness_sesion30_c.c artesano_sesion30_c.c -o test_artesano && ./test_artesano
-
 === AUDITORIA SESION 30 - AST a TAC optimizado de punta a punta ===
 Caso                               esperado:              obtenido:              resultado
-[ 1] x + 2 * 3 (linea)                  esperado: _t0 = x + 6  obtenido:              FALLA
-[ 2] x + 2 * 3 (resultado)              esperado: _t0          obtenido:              FALLA
+[ 1] x + 2 * 3 (linea)                  esperado: _t0 = x + 6  obtenido: _t0 = x + 6  OK
+[ 2] x + 2 * 3 (resultado)              esperado: _t0          obtenido: _t0          OK
 [ 3] x * y + 2 * 3
      esperado: _t1 = _t0 + 6
-     obtenido:
-     -> FALLA
+     obtenido: _t1 = _t0 + 6
+     -> OK
 [ 4] todo constante: sin lineas         esperado: 0            obtenido: 0            OK
-[ 5] todo constante: resultado          esperado: 45           obtenido:              FALLA
-[ 6] x + 0 (identidad)                  esperado: x            obtenido:              FALLA
+[ 5] todo constante: resultado          esperado: 45           obtenido: 45           OK
+[ 6] x + 0 (identidad)                  esperado: x            obtenido: x            OK
 
-RESULTADO: 1/6 pruebas superadas
+RESULTADO: 6/6 pruebas superadas
 
-Aun hay 5 caso(s) sin resolver. Revisa tu implementacion.
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion30.md
 ```
 
 ### Reporte Crítico
